@@ -4,6 +4,11 @@ Small tools for spotting bursts of rejected API requests. Inspect a local access
 with Python, or check HTTP requests inside a Node.js application. Both components
 run independently using only their standard libraries.
 
+## Разборы на русском
+
+- [Нашел два «плохих» IP. А банить-то кого?](https://talentlesssghoul.github.io/talentless-defence/ip.html)
+- [20 отказов, 20 отказов. Почему у одного 45 баллов, а у другого 100?](https://talentlesssghoul.github.io/talentless-defence/score.html) · интерактивный эксперимент
+
 ## Try it offline
 
 From a checkout with Python 3.11 or newer, run
@@ -111,3 +116,7 @@ Validate authorization and request size separately.
 python3 -B -m unittest discover -s tests
 node --test node/guard.test.mjs
 ```
+
+## License
+
+[Apache-2.0](LICENSE). Third-party reputation data is not bundled. See [NOTICE](NOTICE).

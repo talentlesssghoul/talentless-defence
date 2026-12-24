@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--lime:#c8ff60;--ink:#121411;--muted:#afb6a9;--line:#373c34}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#f5f4eb;font:19px/1.58 system-ui,sans-serif}
+main,header,footer{width:min(92%,760px);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:24px 0;border-bottom:1px solid var(--line);font:600 14px ui-monospace,monospace}
+footer{border:0;border-top:1px solid var(--line);margin-top:60px;padding-bottom:60px}
+a{color:var(--lime);text-underline-offset:4px}
+header a,footer a,.stories a{text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2{line-height:1.06;text-wrap:balance;letter-spacing:-.045em}
+h1{font-size:clamp(38px,7vw,70px);margin:20px 0 36px}
+h2{font-size:clamp(28px,5vw,38px);margin:46px 0 20px}
+p{margin:0 0 1.15em}
+small,.label,figcaption{color:var(--muted);font:14px/1.5 ui-monospace,monospace}
+.label{color:var(--lime);margin:60px 0 0;letter-spacing:.08em}
+pre,figure{background:#1b1e19;padding:20px;border-radius:16px;margin:28px 0}
+pre{overflow:auto;font:15px/1.7 ui-monospace,monospace;color:var(--lime)}
+code{font-size:.9em;overflow-wrap:anywhere}
+.stories a{display:block;border-top:1px solid var(--line);padding:24px 0;font-weight:650;line-height:1.18;font-size:clamp(24px,4vw,34px)}
+.stories small{display:block;margin-bottom:10px}
+b,output{color:var(--lime)}
+output{font:700 36px ui-monospace,monospace}
+fieldset{padding:0;margin:18px 0;border:none;display:grid;gap:8px;grid-template-columns:repeat(4,1fr);min-width:0}
+label{display:grid;gap:12px;text-align:center;font:15px ui-monospace,monospace}
+input{width:100%;min-width:0;accent-color:var(--lime);margin:0;cursor:pointer}
+button{padding:10px 14px;color:var(--lime);font:inherit;font-size:15px;background:none;border:1px solid #777e71;border-radius:24px;cursor:pointer}
+button:hover{color:var(--ink);background:var(--lime)}
+@media(max-width:500px){body{font-size:17px}figure{padding:14px}.label{margin-top:38px}header{font-size:12px}}
