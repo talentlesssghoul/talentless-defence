@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An API experiment you can try with four sliders.">
+<meta property="og:title" content="20 denials each. Why does one client score 45 and the other 100?">
+<meta property="og:description" content="An API experiment you can try with four sliders.">
+<title>20 denials each. Why does one client score 45 and the other 100? · Talentless Defence</title>
+<link rel="stylesheet" href="../style.css">
+
+<script src="../score.js" defer></script>
+<link rel="alternate" hreflang="ru" href="https://talentlesssghoul.github.io/talentless-defence/score.html">
+<link rel="alternate" hreflang="en" href="https://talentlesssghoul.github.io/talentless-defence/en/score.html">
+</head>
+<body>
+<header><a href="./">[±] Talentless Defence</a><a hreflang="ru" href="../score.html">RU</a><a href="https://github.com/talentlesssghoul/talentless-defence">GitHub ↗</a></header>
+<main>
+<article>
+<p class="label">02 / experiment / 24 Dec 2026</p>
+<h1>20 denials each. Why does one client score 45 and the other 100?</h1>
+<p>Here are two rows from a log I made up. Each number tells you how many times the server said “no” to one client in five minutes. There was no other traffic.</p>
+<pre>A      0   10    0   10
+B      5    5    5    5</pre>
+<p>Which client would you look into first?</p>
+<p>Twenty denials each. Ten each in the last ten minutes. Sort the table by error count and I’m still stuck. Meanwhile <a href="https://github.com/talentlesssghoul/talentless-defence">Talentless Defence</a>, the thing I wrote, gives the second client a full hundred points.</p>
+<p>Play with the sliders. My favorite move is to pick B and change just one five to a four.</p>
+<figure>
+<div class="row"><small>risk score</small><output aria-live="polite">45 / 100</output></div>
+<fieldset aria-label="Denials per five minutes">
+<label><span>0</span><input aria-label="Denials in interval 1" type="range" min="0" max="20" value="0"><small>0–5 min</small></label>
+<label><span>10</span><input aria-label="Denials in interval 2" type="range" min="0" max="20" value="10"><small>5–10 min</small></label>
+<label><span>0</span><input aria-label="Denials in interval 3" type="range" min="0" max="20" value="0"><small>10–15 min</small></label>
+<label><span>10</span><input aria-label="Denials in interval 4" type="range" min="0" max="20" value="10"><small>15–20 min</small></label>
+</fieldset>
+<div class="row"><button data-values="0,10,0,10">A · bursts</button><button data-values="5,5,5,5">B · steady</button></div>
+<figcaption>Denials and silence only. No successes, external lists or account data. Everything runs in your browser.</figcaption>
+</figure>
+<h2>Where did those 25 points go?</h2>
+<p>In the open source version I split 20 minutes into four bins. In this example five denials in a bin earn 25 points. Twenty denials in a bin also earn 25. An empty bin takes five off, down to a floor of zero.</p>
+<p>A goes 0, 25, 20, 45. B goes 25, 50, 75, 100.</p>
+<p>Now turn all four fives into fours. Zero. Sixteen denials and apparently I have no further questions..</p>
+<p>This is why I love tiny examples. “High risk” looks very convincing in a table. Give me four sliders and I can point to the exact spot where some guy picked the number five. Hi. I’m the guy.</p>
+<h2>So which one’s the bot?</h2>
+<p>I can write two perfectly good backstories for each of them. A kept refreshing a broken page, went to make tea and tried again. Or A is a scheduled script. B was working through someone else’s records at a steady clip. Or my own app kept dutifully retrying a request with an expired session.</p>
+<p>I’d check the app version first. If everything worked yesterday, I shipped an update today and suddenly everyone on that build scores a hundred, I should probably start with me.</p>
+<h2>Run it yourself</h2>
+<p>You’ll need Python 3.11 or newer. From the <a href="https://github.com/talentlesssghoul/talentless-defence">repository</a> directory, paste this into a terminal.</p>
+<pre>python3 - &lt;&lt;'PY'
+from defence.reputation import behavior
+
+for row in ([0, 10, 0, 10], [5]*4, [4]*4):
+    print(row, behavior([(n, n, 0) for n in row]))
+PY</pre>
+<p>Each tuple holds total requests, denials and successes, in that order. Hence the two n’s and a zero. Replace the last tuple with (10, 0, 10) to see the score come down when successful requests resume.</p>
+<p>For your own traffic, start with the <a href="https://github.com/talentlesssghoul/talentless-defence#read-an-access-log">log format</a>. I’d try a day when you know for a fact you broke something. It’s quite educational to see how many “attackers” turned up that day.</p>
+<p><a href="ip.html">Here’s what happened when I tried two IP reputation feeds on my dating bot.</a></p>
+</article>
+</main>
+<footer><a href="./">both stories</a><a href="https://github.com/talentlesssghoul/talentless-defence">get the code ↗</a><a href="https://github.com/talentlesssghoul/talentless-defence/blob/main/LICENSE">Apache 2.0</a></footer>
+</body>
+</html>

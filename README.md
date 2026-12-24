@@ -4,6 +4,11 @@ Small tools for spotting bursts of rejected API requests. Inspect a local access
 with Python, or check HTTP requests inside a Node.js application. Both components
 run independently using only their standard libraries.
 
+## Field notes
+
+- [I found two “bad” IPs. Who do I ban?](https://talentlesssghoul.github.io/talentless-defence/en/ip.html)
+- [20 denials each. Why does one client score 45 and the other 100?](https://talentlesssghoul.github.io/talentless-defence/en/score.html) · interactive demo
+
 ## Разборы на русском
 
 - [Нашел два «плохих» IP. А банить-то кого?](https://talentlesssghoul.github.io/talentless-defence/ip.html)

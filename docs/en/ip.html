@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What I learned from comparing two IP reputation feeds with traffic from my dating bot.">
+<meta property="og:title" content="I found two “bad” IPs. Who do I ban?">
+<meta property="og:description" content="What I learned from comparing two IP reputation feeds with traffic from my dating bot.">
+<title>I found two “bad” IPs. Who do I ban? · Talentless Defence</title>
+<link rel="stylesheet" href="../style.css">
+
+<link rel="alternate" hreflang="ru" href="https://talentlesssghoul.github.io/talentless-defence/ip.html">
+<link rel="alternate" hreflang="en" href="https://talentlesssghoul.github.io/talentless-defence/en/ip.html">
+</head>
+<body>
+<header><a href="./">[±] Talentless Defence</a><a hreflang="ru" href="../ip.html">RU</a><a href="https://github.com/talentlesssghoul/talentless-defence">GitHub ↗</a></header>
+<main>
+<article>
+<p class="label">01 / field notes / 24 Dec 2026</p>
+<h1>I found two “bad” IPs. Who do I ban?</h1>
+<p>I run a dating bot. People usually come here to find someone with the same taste in music. Today it was my turn to look for a match. I plugged in two IP reputation feeds to see who’d turn up.</p>
+<p>Found two people..</p>
+<p>Sorry. Two addresses. I have no idea how many people.</p>
+<h2>How I got here</h2>
+<p>When you’re sitting on a pile of other people’s dating profiles, the thought of someone quietly collecting the lot is pretty unpleasant. So I went looking for what I could learn from the API logs I already had.</p>
+<p>Turns out you can download the whole <a href="https://www.spamhaus.org/blocklists/do-not-route-or-peer/">Spamhaus DROP list</a> of networks. You can also get a <a href="https://docs.abuseipdb.com/api/v2">blacklist from AbuseIPDB</a> with individual addresses. I took 10,000 with the highest confidence score and ran the comparison locally. I didn’t have to send either service the IP of everyone who opened my bot.</p>
+<p>The first report came back empty. The second one got interesting.</p>
+<figure><div class="row"><output>248</output>addresses in the log</div>
+<div class="row"><output>2</output>matches</div>
+<div class="row"><output>0</output>bans from this check</div>
+<figcaption>One ten-minute window on December 24. Some requests never make it into this log.</figcaption></figure>
+<p>One address fell inside a listed network. The other turned up on the list of individual IPs. We’d seen multiple accounts on each of those connections over the past day. That’s about where I ran out of ideas for who to blame.</p>
+<h2>Say it’s me</h2>
+<p>I turn on my VPN, open my own bot and get the same exit IP as some guy who hammered a website yesterday. Today that site has my address on its blacklist. Meanwhile the dodgiest thing I’ve done all evening is change my profile song three times.</p>
+<p>Could one person have been running all those accounts? Sure. I made up the VPN example. Those two matches don’t even tell me that much.</p>
+<p>Now picture my favorite part. Someone messages me, “hey admin, why am I banned?” I pull up a very handsome table. Next to their address, in big friendly numbers, it says <b>100 out of 100</b>. What exactly do I write back?</p>
+<p>That hundred tells me about an address in someone else’s database. It can’t tell me what this person did in my bot.</p>
+<h2>Try this before you wire up a ban button</h2>
+<p>I put <a href="https://github.com/talentlesssghoul/talentless-defence">Talentless Defence</a> on GitHub. If you run a small project and you’re about to plug in a blacklist, spend one evening counting who you’d have banned. Especially if you’re also the person answering support tickets the next morning..</p>
+<p>You can start without either feed. There’s a demo in the repo, and I made some sliders for <a href="score.html">the next article</a>. Takes about a minute to make my own scoring system look pretty silly.</p>
+<p>One catch. The public tool has no access to my bot’s accounts. Give it a log and it won’t know half your office shares an address. Your app has to supply that bit. If you don’t know, “I don’t know” is a perfectly good thing to put in the report.</p>
+</article>
+</main>
+<footer><a href="./">both stories</a><a href="https://github.com/talentlesssghoul/talentless-defence">get the code ↗</a><a href="https://github.com/talentlesssghoul/talentless-defence/blob/main/LICENSE">Apache 2.0</a></footer>
+</body>
+</html>

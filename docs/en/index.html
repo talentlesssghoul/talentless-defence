@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two notes on API security, shared addresses and counting denials.">
+<meta property="og:title" content="so who do I ban?">
+<meta property="og:description" content="Two notes on API security, shared addresses and counting denials.">
+<title>so who do I ban? · Talentless Defence</title>
+<link rel="stylesheet" href="../style.css">
+
+<link rel="alternate" hreflang="ru" href="https://talentlesssghoul.github.io/talentless-defence/">
+<link rel="alternate" hreflang="en" href="https://talentlesssghoul.github.io/talentless-defence/en/">
+</head>
+<body>
+<header><a href="./">[±] Talentless Defence</a><a hreflang="ru" href="../">RU</a><a href="https://github.com/talentlesssghoul/talentless-defence">GitHub ↗</a></header>
+<main>
+<p class="label">developer notes / 24 Dec 2026</p>
+<h1>so who do I ban?</h1>
+<p>I run a dating bot. I went digging through my API logs and ended up building a little tool for anyone else with a server and a few questions about its visitors.</p>
+<nav class="stories">
+<a href="ip.html"><small>01 / field notes</small>I found two “bad” IPs. Who do I ban?</a>
+<a href="score.html"><small>02 / try the sliders</small>20 denials each. Why does one client score 45 and the other 100?</a>
+</nav>
+<h2>give it a spin</h2>
+<pre>git clone https://github.com/talentlesssghoul/talentless-defence.git
+cd talentless-defence
+python3 -m defence demo</pre>
+<p>Python 3.11 or newer is all you need. The demo uses synthetic traffic and works offline once you have the code.</p>
+</main>
+<footer><a href="./">both stories</a><a href="https://github.com/talentlesssghoul/talentless-defence">get the code ↗</a><a href="https://github.com/talentlesssghoul/talentless-defence/blob/main/LICENSE">Apache 2.0</a></footer>
+</body>
+</html>
