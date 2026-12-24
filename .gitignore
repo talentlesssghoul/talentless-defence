@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env*
+*.log
+*.db*
+*.pem
+*.key
+*.jsonl
+.cache/
+data/
+dist/
+build/
+*.egg-info/
+.venv/
+node_modules/
