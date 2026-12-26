@@ -140,7 +140,7 @@ def profile(points, drop, abuse, overlap=False):
     return min(100, points + 10 * drop + 10 * abuse + 20 * overlap)
 
 
-def report(rows, index, end, stats, abuse=None, correlate=None, prefix=b'/api/'):
+def report(rows, index, end, stats, abuse=None, correlate=None, prefix=b'/api/', *, require_traffic=False):
     visits = {}
     for row in rows:
         try:
@@ -194,7 +194,11 @@ def report(rows, index, end, stats, abuse=None, correlate=None, prefix=b'/api/')
         if hit or match or repeated or points:
             candidates[addr] = (points, match, hit)
     evidence = (correlate(set(candidates), end, stats) or {}) if correlate else {}
-    if any(stats.get(k) for k in ('partial', 'overflow', 'invalid', 'account_unavailable', 'account_overflow')):
+    # A populated lookback window alone says nothing about the final reporting window.
+    if require_traffic and not stats.get('requests'):
+        stats['traffic_missing'] = 1
+    incomplete = ('partial', 'overflow', 'invalid', 'account_unavailable', 'account_overflow', 'traffic_missing')
+    if any(stats.get(k) for k in incomplete):
         stats['risk_incomplete'] = 1
     else:
         stats.update({'risk_low': 0, 'risk_medium': 0, 'risk_high': 0, 'risk_shared': 0})

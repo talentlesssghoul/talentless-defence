@@ -57,7 +57,8 @@ def run(args):
                 stats[name + '_available'] = 1
             except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
                 stats[name + '_available'] = 0
-    out = r.report(rows, index, end, stats, ips, prefix=prefix)
+    out = r.report(rows, index, end, stats, ips, prefix=prefix,
+                   require_traffic=args.command == 'observe' and args.require_traffic)
     if not stats.get('drop_available'):
         out.pop('drop', None)
         out.pop('both', None)
@@ -73,6 +74,8 @@ def main():
     refresh.add_argument('feed', choices=['drop', 'abuse'])
     observe = commands.add_parser('observe', help='read a local access log offline')
     observe.add_argument('log', type=Path)
+    observe.add_argument('--require-traffic', action='store_true',
+                         help='exit 2 without risk buckets if no eligible request reached the final window')
     observe.add_argument('--prefix', default='/api/')
     observe.add_argument('--end', type=int, help='exclusive window end in Unix seconds')
     try:
