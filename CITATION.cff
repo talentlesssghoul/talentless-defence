@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Talentless Defence"
+abstract: "Finds bursts of rejected API requests in a server log and explains why an address got its score. Comes with a request guard for Node.js."
+authors:
+  - name: "Talentless Studio"
+    website: "https://talentless.studio/en/"
+    city: "Almaty"
+    country: "KZ"
+repository-code: "https://github.com/talentlesssghoul/talentless-defence"
+url: "https://talentless.studio/en/open-source/"
+license: Apache-2.0
