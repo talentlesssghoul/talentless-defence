@@ -52,6 +52,24 @@ Empty input can mean missing data. Exit 0 indicates a completed report, 1 a runt
 failure, and 2 invalid arguments or incomplete results. Incomplete reports omit
 risk buckets. No IP address or request path appears in a report.
 
+### Catch an empty window
+
+A dashboard that says “0 high scores” may have had no requests to evaluate. If your service normally gets traffic every ten minutes, opt into an explicit check.
+
+```sh
+python3 -m defence observe access.log --prefix /api/ --require-traffic
+```
+
+| Final ten minutes | Default behavior | With `--require-traffic` |
+| --- | --- | --- |
+| Valid rows match the prefix and address filters | Report as usual | Same report |
+| No eligible rows, otherwise valid input | Exit 0 with zero buckets | Exit 2 with `traffic_missing: 1` and `risk_incomplete: 1`, no risk buckets |
+| Malformed input rows | Exit 2, no risk buckets | Exit 2, no risk buckets |
+
+The earlier ten minutes inform the score but cannot satisfy this check. A missing log file still returns 1. The flag cannot tell whether the service was idle, the filter was wrong or the collector stopped. Use it only where silence calls for investigation.
+
+Try [the local replay](examples/window.py) from the repository root with `python3 examples/window.py`. It builds temporary logs and prints only aggregate results.
+
 ### Read the score
 
 The tool replays four five-minute bins for each address active in the last
